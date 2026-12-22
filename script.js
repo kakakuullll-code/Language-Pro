@@ -1,51 +1,41 @@
 document.addEventListener("DOMContentLoaded", function () {
+  const form = document.querySelector("#levelTest");
 
-  // Проверка теста
-  const testForm = document.querySelector("#testForm");
+  if (!form) return;
 
-  if (testForm) {
-    testForm.addEventListener("submit", function (event) {
-      event.preventDefault();
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-      const answers = {
-        q1: "a",
-        q2: "b",
-        q3: "c",
-        q4: "a",
-        q5: "b"
-      };
+    let score = 0;
+    const total = 5;
 
-      let score = 0;
+    for (let i = 1; i <= total; i++) {
+      const answer = form.querySelector(
+        `input[name="q${i}"]:checked`
+      );
 
-      for (let question in answers) {
-        const selected = testForm.querySelector(
-          `input[name="${question}"]:checked`
-        );
-
-        if (selected && selected.value === answers[question]) {
-          score++;
-        }
+      if (!answer) {
+        document.querySelector("#result").textContent =
+          "Ответьте на все 5 вопросов!";
+        return;
       }
 
-      const result = document.querySelector("#result");
-
-      if (result) {
-        result.textContent =
-          `Ваш результат: ${score} из 5`;
+      if (answer.value === "1") {
+        score++;
       }
-    });
-  }
+    }
 
-  // Плавная прокрутка по ссылкам
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener("click", function (event) {
-      const target = document.querySelector(this.getAttribute("href"));
+    let level;
 
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: "smooth" });
-      }
-    });
+    if (score <= 1) {
+      level = "Beginner (A1)";
+    } else if (score <= 3) {
+      level = "Elementary (A2)";
+    } else {
+      level = "Intermediate (B1)";
+    }
+
+    document.querySelector("#result").textContent =
+      `Ваш результат: ${score} из 5. Примерный уровень: ${level}.`;
   });
-
 });
